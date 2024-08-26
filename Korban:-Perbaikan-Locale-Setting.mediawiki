@@ -1,0 +1,3 @@
+Ketik
+
+ sudo locale-gen id_ID.UTF-8
