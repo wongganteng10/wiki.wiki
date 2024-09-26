@@ -1,4 +1,4 @@
-
+# cara menabahkan Outbound Rules dengan memblok semua jaringan menggunakan  CMD agar lebih cepat 
 ## **Judul:** Memblokir Semua Jaringan Aplikasi Menggunakan Outbound Rules via CMD
 
 **Pendahuluan**
@@ -92,6 +92,93 @@ Penggunaan informasi ini sepenuhnya menjadi tanggung jawab Anda. Pastikan Anda m
 
 ***
 
+# cara menabahkan Inbound Rules dengan memblok semua jaringan menggunakan  CMD agar lebih cepat 
+## **Memblokir Semua Jaringan Masuk ke Aplikasi Menggunakan CMD**
+
+### **Pendahuluan**
+
+Panduan ini akan menunjukkan cara memblokir semua koneksi jaringan yang masuk ke sebuah aplikasi tertentu menggunakan Command Prompt (CMD). Ini berguna untuk mengisolasi aplikasi dari internet atau membatasi akses dari jaringan eksternal.
+
+**Perhatian:**
+
+* **Dampak pada Aplikasi:** Memblokir semua koneksi masuk dapat membuat aplikasi tidak berfungsi dengan benar jika aplikasi tersebut memerlukan koneksi masuk untuk beroperasi.
+* **Firewall:** Pastikan Windows Firewall aktif.
+
+### **Langkah-langkah:**
+
+1. **Buka Command Prompt sebagai Administrator:**
+   * Tekan tombol Windows + R, ketik "cmd", lalu tekan Ctrl+Shift+Enter.
+
+2. **Navigasi ke Folder Firewall:**
+   * Ketik perintah berikut dan tekan Enter:
+     ```batch
+     netsh advfirewall firewall
+     ```
+
+3. **Buat Aturan Baru:**
+   * Ketik perintah berikut untuk membuat aturan yang memblokir semua lalu lintas masuk ke aplikasi yang ditentukan:
+     ```batch
+     netsh advfirewall firewall add rule name="Blokir Masuk APLIKASI.EXE" dir=in program="%ProgramFiles% (x86)\APK\APLIKASI.EXE" profile=all action=block
+     ```
+   * **Penjelasan perintah:**
+     * `name`: Nama aturan (misalnya, "Blokir Masuk APLIKASI.EXE").
+     * `dir`: Arah lalu lintas (in untuk masuk).
+     * `program`: Path lengkap ke file eksekusi aplikasi.
+     * `profile`: Menerapkan aturan untuk semua profil (domain, private, public).
+     * `action`: Tindakan (block untuk memblokir).
+
+4. **Verifikasi Aturan:**
+   * Untuk melihat daftar aturan, ketik:
+     ```batch
+     netsh advfirewall firewall show rule name=all
+     ```
+
+### **Penjelasan Singkat**
+
+Perintah di atas akan membuat aturan di Windows Firewall yang mencegah aplikasi "APLIKASI.EXE" menerima koneksi dari jaringan eksternal. Aturan ini berlaku untuk semua jenis koneksi jaringan.
+
+### **Tips Tambahan:**
+
+* **Mengedit Aturan:** Gunakan `netsh advfirewall firewall set rule` untuk mengubah atau `netsh advfirewall firewall delete rule` untuk menghapus aturan.
+* **Wildcard:** Gunakan tanda bintang (*) untuk mencocokkan beberapa file atau folder.
+* **Log:** Aktifkan logging untuk melacak aktivitas firewall.
+* **Skrip:** Buat skrip batch untuk otomatisasi.
+
+### **Perbedaan dengan Memblokir Keluar**
+
+* **Blokir Keluar:** Mencegah aplikasi mengirim data ke luar jaringan.
+* **Blokir Masuk:** Mencegah aplikasi menerima data dari luar jaringan.
+
+**Penting:** Memblokir semua lalu lintas masuk ke sebuah aplikasi dapat berdampak signifikan pada fungsinya. Pastikan Anda benar-benar memahami implikasi dari tindakan ini sebelum menjalankannya.
+
+**Catatan:**
+
+* Panduan ini khusus untuk Windows. Prosedur untuk sistem operasi lain mungkin berbeda.
+* Jika Anda menggunakan firewall pihak ketiga, langkah-langkahnya mungkin berbeda.
+
+**Dengan memblokir semua koneksi masuk, Anda dapat mengisolasi aplikasi dari potensi ancaman dari jaringan eksternal.**
+
+**Apakah Anda ingin tahu lebih lanjut tentang topik ini atau memiliki pertanyaan lain?**
+
+**Tambahan:**
+
+* **Visualisasi:** Menggunakan diagram atau gambar untuk memperjelas langkah-langkah dapat sangat membantu.
+* **Contoh Kasus:** Menyediakan contoh kasus penggunaan yang nyata dapat membantu pengguna memahami konsep lebih baik.
+* **Keamanan:** Menekankan pentingnya keamanan dan praktik terbaik dalam mengelola firewall.
+* **Troubleshooting:** Menyediakan tips untuk mengatasi masalah yang mungkin timbul.
+
+**Dengan menambahkan elemen-elemen di atas, panduan ini akan menjadi lebih komprehensif dan mudah dipahami oleh pengguna dengan berbagai tingkat keahlian.**
+
+**Apakah Anda ingin saya menambahkan sesuatu yang lain ke wiki ini?**
+
+
+
+***
+
+***
+
+***
+
 
 ## Setting Semua Jaringan Menggunakan Outbound Rules via CMD
 
@@ -164,3 +251,5 @@ netsh advfirewall firewall delete rule name="Blokir Semua Jaringan"
 **Pertanyaan?** Jangan ragu untuk bertanya jika ada bagian yang belum jelas.
 
 **Disclaimer:** Selalu backup data penting Anda sebelum melakukan perubahan konfigurasi pada sistem Anda.
+
+***
