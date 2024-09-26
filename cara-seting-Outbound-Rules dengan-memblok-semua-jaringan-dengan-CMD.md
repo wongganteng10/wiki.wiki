@@ -28,6 +28,10 @@ Panduan ini akan memandu Anda langkah demi langkah untuk memblokir semua akses j
      ```batch
      netsh advfirewall firewall add rule name="Blokir APLIKASI.EXE" dir=out program="%ProgramFiles% (x86)\APK\APLIKASI.EXE" profile=all action=block
      ```
+
+     ```batch
+     netsh advfirewall firewall add rule dir=out name="Blokir Voicemeeter" program="%ProgramFiles% (x86)\VB\Voicemeeter\APLIKASI.exe" action=block
+     ```
      * **Penjelasan perintah:**
        * `name`: Memberikan nama untuk aturan (dalam contoh ini "Blokir APLIKASI.EXE").
        * `dir`: Menentukan arah lalu lintas (out untuk lalu lintas keluar).
